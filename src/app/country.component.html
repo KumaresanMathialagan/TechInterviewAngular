@@ -1,0 +1,26 @@
+<div style="width:400px;margin:40px auto;font-family:Arial">
+
+  <h2>Select Country</h2>
+
+  <select [(ngModel)]="selectedCountryId"
+          (change)="onCountryChange()"
+          style="width:100%;padding:8px">
+
+    <option value="">-- Select Country --</option>
+
+    <option *ngFor="let c of countries"
+            [value]="c.id">
+      {{ c.name }}
+    </option>
+
+  </select>
+
+  <h3 style="margin-top:20px">Cities</h3>
+
+  <ul>
+    <li *ngFor="let city of cities">
+      {{ city.name }}
+    </li>
+  </ul>
+
+</div>
